@@ -1,0 +1,12 @@
+{
+  "id_paciente": "PAC008",
+  "nombres": "",
+  "apellidos": "",
+  "edad": 20,
+  "genero": "masculino",
+  "programa_academico": "",
+  "semestre": 0,
+  "telefono": "3004555555",
+  "email": "hyuta@gmail.com",
+  "fecha_registro": "2025-11-05T16:44:52.832564"
+}

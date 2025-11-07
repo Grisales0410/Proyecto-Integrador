@@ -1,0 +1,27 @@
+{
+  "fecha_generacion": "2025-10-31T08:42:35.535893",
+  "total_pacientes": 20,
+  "total_encuestas": 70,
+  "graficos_generados": [
+    {
+      "nombre": "Radar Individual (PAC001)",
+      "ruta": "static/charts/radar_PAC001_20251031.png"
+    },
+    {
+      "nombre": "Barras por Dimensión",
+      "ruta": "static/charts/barras_dimensiones_20251031.png"
+    },
+    {
+      "nombre": "Heatmap Correlaciones",
+      "ruta": "static/charts/heatmap_correlaciones_20251031.png"
+    },
+    {
+      "nombre": "Tendencias Generales",
+      "ruta": "static/charts/tendencias_general_20251031.png"
+    },
+    {
+      "nombre": "Distribución de Riesgo",
+      "ruta": "static/charts/distribucion_riesgo_20251031.png"
+    }
+  ]
+}

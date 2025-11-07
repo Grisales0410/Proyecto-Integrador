@@ -1,0 +1,17 @@
+{
+  "id_paciente": "PAC016",
+  "fecha_encuesta": "2025-11-07T09:19:46.608309",
+  "estres_nivel": 1,
+  "ansiedad_nivel": 1,
+  "depresion_nivel": 8,
+  "calidad_sueno": 4,
+  "actividad_fisica": 10,
+  "apoyo_social": 5,
+  "satisfaccion_vida": 4,
+  "manejo_emociones": 6,
+  "estres_trabajo": 7,
+  "relaciones_familiares": 6,
+  "autopercepcion_salud": 5,
+  "puntuacion_total": 68,
+  "nivel_riesgo": "Medio"
+}

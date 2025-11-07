@@ -1,0 +1,12 @@
+{
+  "id_paciente": "PAC009",
+  "nombres": "Jose ",
+  "apellidos": "Julio",
+  "edad": 20,
+  "genero": "masculino",
+  "programa_academico": "",
+  "semestre": 0,
+  "telefono": "",
+  "email": "vbfg@mail.com",
+  "fecha_registro": "2025-11-05T21:17:14.905144"
+}

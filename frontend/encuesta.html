@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta de Bienestar Mental - Plataforma CESDE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --color-primario: #2c5282;
+            --color-secundario: #3182ce;
+            --color-acento: #63b3ed;
+            --color-exito: #38a169;
+            --color-advertencia: #d69e2e;
+            --color-peligro: #e53e3e;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .survey-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            padding: 3rem;
+            margin: 2rem auto;
+            max-width: 900px;
+        }
+        
+        .survey-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--color-primario);
+        }
+        
+        .survey-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .survey-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .question-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--color-secundario);
+            transition: all 0.3s ease;
+        }
+        
+        .question-section:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .question-title {
+            color: var(--color-primario);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .question-number {
+            background: var(--color-secundario);
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: bold;
+        }
+        
+        .scale-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .scale-option {
+            position: relative;
+            flex: 1;
+            min-width: 60px;
+        }
+        
+        .scale-option input[type="radio"] {
+            opacity: 0;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            cursor: pointer;
+        }
+        
+        .scale-option label {
+            display: block;
+            background: #e2e8f0;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1rem 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .scale-option input[type="radio"]:checked + label {
+            background: var(--color-acento);
+            border-color: var(--color-secundario);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .scale-option input[type="radio"]:hover + label {
+            border-color: var(--color-acento);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .form-select, .form-control {
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-select:focus, .form-control:focus {
+            border-color: var(--color-acento);
+            box-shadow: 0 0 0 0.2rem rgba(99, 179, 237, 0.25);
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, var(--color-secundario), var(--color-acento));
+            border: none;
+            color: white;
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 2rem;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            color: white;
+        }
+        
+        .progress-section {
+            background: var(--color-primario);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .progress-bar-custom {
+            background: rgba(255,255,255,0.3);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        
+        .progress-fill {
+            background: white;
+            height: 100%;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+        
+        .patient-info {
+            background: var(--color-acento);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .navbar {
+            background: var(--color-primario) !important;
+        }
+        
+        .result-preview {
+            display: none;
+            background: linear-gradient(135deg, var(--color-exito), #48bb78);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .risk-indicator {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 0.5rem;
+        }
+        
+        .risk-low { background: var(--color-exito); color: white; }
+        .risk-medium { background: var(--color-advertencia); color: white; }
+        .risk-high { background: var(--color-peligro); color: white; }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-brain me-2"></i>Bienestar Mental
+            </a>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="fas fa-home me-1"></i>Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">
+                        <i class="fas fa-chart-line me-1"></i>Dashboard
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="survey-container">
+            <!-- Header -->
+            <div class="survey-header">
+                <h1><i class="fas fa-clipboard-list me-3"></i>Evaluación de Bienestar Mental</h1>
+                <p>Responda honestamente a las siguientes preguntas para evaluar su estado actual de bienestar emocional</p>
+            </div>
+            
+            <!-- Información del Paciente -->
+            <div class="patient-info">
+                <i class="fas fa-user-circle fa-2x mb-2"></i>
+                <div>
+                    <strong>Seleccionar Paciente:</strong>
+                    <select id="selector-paciente" class="form-select" style="display:inline-block; width:auto; margin-left:10px;"></select>
+                </div>
+                <div><strong>ID Paciente:</strong> <span id="patient-id">PAC001</span></div>
+                <div class="small">Evaluación confidencial - Sus datos están protegidos</div>
+            </div>
+            
+            <!-- Progreso -->
+            <div class="progress-section">
+                <div><strong>Progreso de la Encuesta</strong></div>
+                <div class="small">Pregunta <span id="current-question">0</span> de <span id="total-questions">12</span></div>
+                <div class="progress-bar-custom">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <!-- Formulario -->
+            <form id="survey-form" onsubmit="return submitSurvey(event)">
+                <input type="hidden" id="id_paciente" name="id_paciente" value="PAC001">
+                
+                <!-- Pregunta 1: Nivel de Estrés -->
+                <div class="question-section">
+                    <div class="question-title">
+                        <div class="question-number">1</div>
+                        En una escala del 1 al 10, ¿cómo calificaría su nivel de estrés actual?
+                    </div>
+                    <div class="scale-container">
+                        <div class="scale-option">
+                            <input type="radio" name="estres_nivel" value="1" id="estres_1" required>
+                            <label for="estres_1">1</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="estres_nivel" value="2" id="estres_2">
+                            <label for="estres_2">2</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="estres_nivel" value="3" id="estres_3">
+                            <label for="estres_3">3</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="estres_nivel" value="4" id="estres_4">
+                            <label for="estres_4">4</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="estres_nivel" value="5" id="estres_5">
+                            <label for="estres_5">5</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="estres_nivel" value="6" id="estres_6">
+                            <label for="estres_6">6</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="estres_nivel" value="7" id="estres_7">
+                            <label for="estres_7">7</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="estres_nivel" value="8" id="estres_8">
+                            <label for="estres_8">8</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="estres_nivel" value="9" id="estres_9">
+                            <label for="estres_9">9</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="estres_nivel" value="10" id="estres_10">
+                            <label for="estres_10">10</label>
+                        </div>
+                    </div>
+                    <div class="scale-labels">
+                        <span>Muy relajado</span>
+                        <span>Extremadamente estresado</span>
+                    </div>
+                </div>
+                
+                <!-- Pregunta 2: Nivel de Ansiedad -->
+                <div class="question-section">
+                    <div class="question-title">
+                        <div class="question-number">2</div>
+                        ¿Con qué frecuencia se ha sentido ansioso o preocupado en las últimas dos semanas?
+                    </div>
+                    <div class="scale-container">
+                        <div class="scale-option">
+                            <input type="radio" name="ansiedad_nivel" value="1" id="ansiedad_1" required>
+                            <label for="ansiedad_1">1</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="ansiedad_nivel" value="2" id="ansiedad_2">
+                            <label for="ansiedad_2">2</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="ansiedad_nivel" value="3" id="ansiedad_3">
+                            <label for="ansiedad_3">3</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="ansiedad_nivel" value="4" id="ansiedad_4">
+                            <label for="ansiedad_4">4</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="ansiedad_nivel" value="5" id="ansiedad_5">
+                            <label for="ansiedad_5">5</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="ansiedad_nivel" value="6" id="ansiedad_6">
+                            <label for="ansiedad_6">6</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="ansiedad_nivel" value="7" id="ansiedad_7">
+                            <label for="ansiedad_7">7</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="ansiedad_nivel" value="8" id="ansiedad_8">
+                            <label for="ansiedad_8">8</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="ansiedad_nivel" value="9" id="ansiedad_9">
+                            <label for="ansiedad_9">9</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="ansiedad_nivel" value="10" id="ansiedad_10">
+                            <label for="ansiedad_10">10</label>
+                        </div>
+                    </div>
+                    <div class="scale-labels">
+                        <span>Nunca</span>
+                        <span>Constantemente</span>
+                    </div>
+                </div>
+                
+                <!-- Pregunta 3: Nivel de Depresión -->
+                <div class="question-section">
+                    <div class="question-title">
+                        <div class="question-number">3</div>
+                        ¿Con qué frecuencia se ha sentido decaído, deprimido o sin esperanza?
+                    </div>
+                    <div class="scale-container">
+                        <div class="scale-option">
+                            <input type="radio" name="depresion_nivel" value="1" id="depresion_1" required>
+                            <label for="depresion_1">1</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="depresion_nivel" value="2" id="depresion_2">
+                            <label for="depresion_2">2</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="depresion_nivel" value="3" id="depresion_3">
+                            <label for="depresion_3">3</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="depresion_nivel" value="4" id="depresion_4">
+                            <label for="depresion_4">4</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="depresion_nivel" value="5" id="depresion_5">
+                            <label for="depresion_5">5</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="depresion_nivel" value="6" id="depresion_6">
+                            <label for="depresion_6">6</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="depresion_nivel" value="7" id="depresion_7">
+                            <label for="depresion_7">7</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="depresion_nivel" value="8" id="depresion_8">
+                            <label for="depresion_8">8</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="depresion_nivel" value="9" id="depresion_9">
+                            <label for="depresion_9">9</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="depresion_nivel" value="10" id="depresion_10">
+                            <label for="depresion_10">10</label>
+                        </div>
+                    </div>
+                    <div class="scale-labels">
+                        <span>Nunca</span>
+                        <span>Constantemente</span>
+                    </div>
+                </div>
+                
+                <!-- Pregunta 4: Calidad del Sueño -->
+                <div class="question-section">
+                    <div class="question-title">
+                        <div class="question-number">4</div>
+                        ¿Cómo calificaría la calidad de su sueño en las últimas dos semanas?
+                    </div>
+                    <div class="scale-container">
+                        <div class="scale-option">
+                            <input type="radio" name="calidad_sueno" value="1" id="sueno_1" required>
+                            <label for="sueno_1">1<br><small>Muy malo</small></label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="calidad_sueno" value="2" id="sueno_2">
+                            <label for="sueno_2">2</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="calidad_sueno" value="3" id="sueno_3">
+                            <label for="sueno_3">3</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="calidad_sueno" value="4" id="sueno_4">
+                            <label for="sueno_4">4</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="calidad_sueno" value="5" id="sueno_5">
+                            <label for="sueno_5">5<br><small>Regular</small></label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="calidad_sueno" value="6" id="sueno_6">
+                            <label for="sueno_6">6</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="calidad_sueno" value="7" id="sueno_7">
+                            <label for="sueno_7">7</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="calidad_sueno" value="8" id="sueno_8">
+                            <label for="sueno_8">8</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="calidad_sueno" value="9" id="sueno_9">
+                            <label for="sueno_9">9</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="calidad_sueno" value="10" id="sueno_10">
+                            <label for="sueno_10">10<br><small>Excelente</small></label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pregunta 5: Actividad Física -->
+                <div class="question-section">
+                    <div class="question-title">
+                        <div class="question-number">5</div>
+                        ¿Con qué frecuencia realiza actividad física o ejercicio?
+                    </div>
+                    <div class="scale-container">
+                        <div class="scale-option">
+                            <input type="radio" name="actividad_fisica" value="1" id="ejercicio_1" required>
+                            <label for="ejercicio_1">1<br><small>Nunca</small></label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="actividad_fisica" value="2" id="ejercicio_2">
+                            <label for="ejercicio_2">2</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="actividad_fisica" value="3" id="ejercicio_3">
+                            <label for="ejercicio_3">3</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="actividad_fisica" value="4" id="ejercicio_4">
+                            <label for="ejercicio_4">4</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="actividad_fisica" value="5" id="ejercicio_5">
+                            <label for="ejercicio_5">5<br><small>Ocasional</small></label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="actividad_fisica" value="6" id="ejercicio_6">
+                            <label for="ejercicio_6">6</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="actividad_fisica" value="7" id="ejercicio_7">
+                            <label for="ejercicio_7">7</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="actividad_fisica" value="8" id="ejercicio_8">
+                            <label for="ejercicio_8">8</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="actividad_fisica" value="9" id="ejercicio_9">
+                            <label for="ejercicio_9">9</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="actividad_fisica" value="10" id="ejercicio_10">
+                            <label for="ejercicio_10">10<br><small>Diario</small></label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Preguntas adicionales en formato select -->
+                <div class="question-section">
+                    <div class="question-title">
+                        <div class="question-number">6</div>
+                        ¿Cómo calificaría su nivel de apoyo social actual?
+                    </div>
+                    <select class="form-select" name="apoyo_social" required>
+                        <option value="">Seleccione una opción...</option>
+                        <option value="1">Muy bajo - No tengo apoyo de nadie</option>
+                        <option value="2">Bajo - Muy poco apoyo de otros</option>
+                        <option value="3">Algo bajo - Poco apoyo disponible</option>
+                        <option value="4">Moderado bajo - Apoyo limitado</option>
+                        <option value="5">Moderado - Apoyo suficiente</option>
+                        <option value="6">Moderado alto - Buen apoyo</option>
+                        <option value="7">Alto - Muy buen apoyo</option>
+                        <option value="8">Muy alto - Excelente apoyo</option>
+                        <option value="9">Excepcional - Apoyo extraordinario</option>
+                        <option value="10">Perfecto - Apoyo completo y constante</option>
+                    </select>
+                </div>
+                
+                <div class="question-section">
+                    <div class="question-title">
+                        <div class="question-number">7</div>
+                        ¿Cómo calificaría su satisfacción general con la vida?
+                    </div>
+                    <select class="form-select" name="satisfaccion_vida" required>
+                        <option value="">Seleccione una opción...</option>
+                        <option value="1">Muy insatisfecho</option>
+                        <option value="2">Insatisfecho</option>
+                        <option value="3">Algo insatisfecho</option>
+                        <option value="4">Neutral</option>
+                        <option value="5">Algo satisfecho</option>
+                        <option value="6">Satisfecho</option>
+                        <option value="7">Muy satisfecho</option>
+                        <option value="8">Extremadamente satisfecho</option>
+                        <option value="9">Completamente satisfecho</option>
+                        <option value="10">Perfecto</option>
+                    </select>
+                </div>
+                
+                <div class="question-section">
+                    <div class="question-title">
+                        <div class="question-number">8</div>
+                        ¿Qué tan bien maneja sus emociones y sentimientos?
+                    </div>
+                    <select class="form-select" name="manejo_emociones" required>
+                        <option value="">Seleccione una opción...</option>
+                        <option value="1">Muy mal - Sin control emocional</option>
+                        <option value="2">Mal - Poco control</option>
+                        <option value="3">Regular - Control limitado</option>
+                        <option value="4">Aceptable - Control básico</option>
+                        <option value="5">Bien - Control moderado</option>
+                        <option value="6">Muy bien - Buen control</option>
+                        <option value="7">Excelente - Muy buen control</option>
+                        <option value="8">Sobresaliente - Excelente control</option>
+                        <option value="9">Excepcional - Control superior</option>
+                        <option value="10">Perfecto - Control total</option>
+                    </select>
+                </div>
+                
+                <div class="question-section">
+                    <div class="question-title">
+                        <div class="question-number">9</div>
+                        ¿Cómo calificaría su nivel de estrés relacionado con el trabajo/estudios?
+                    </div>
+                    <select class="form-select" name="estres_trabajo" required>
+                        <option value="">Seleccione una opción...</option>
+                        <option value="1">Sin estrés laboral/académico</option>
+                        <option value="2">Muy poco estrés</option>
+                        <option value="3">Poco estrés</option>
+                        <option value="4">Estrés leve</option>
+                        <option value="5">Estrés moderado</option>
+                        <option value="6">Estrés considerable</option>
+                        <option value="7">Mucho estrés</option>
+                        <option value="8">Estrés alto</option>
+                        <option value="9">Estrés muy alto</option>
+                        <option value="10">Estrés extremo/burnout</option>
+                    </select>
+                </div>
+                
+                <div class="question-section">
+                    <div class="question-title">
+                        <div class="question-number">10</div>
+                        ¿Cómo calificaría la calidad de sus relaciones familiares?
+                    </div>
+                    <select class="form-select" name="relaciones_familiares" required>
+                        <option value="">Seleccione una opción...</option>
+                        <option value="1">Muy malas - Conflictos constantes</option>
+                        <option value="2">Malas - Muchos problemas</option>
+                        <option value="3">Regulares - Algunos conflictos</option>
+                        <option value="4">Aceptables - Conflictos ocasionales</option>
+                        <option value="5">Buenas - Relaciones estables</option>
+                        <option value="6">Muy buenas - Buen ambiente</option>
+                        <option value="7">Excelentes - Muy armoniosas</option>
+                        <option value="8">Sobresalientes - Muy unidas</option>
+                        <option value="9">Excepcionales - Perfecta armonía</option>
+                        <option value="10">Perfectas - Relaciones ideales</option>
+                    </select>
+                </div>
+                
+                <div class="question-section">
+                    <div class="question-title">
+                        <div class="question-number">11</div>
+                        ¿Cómo percibe su estado de salud general?
+                    </div>
+                    <select class="form-select" name="autopercepcion_salud" required>
+                        <option value="">Seleccione una opción...</option>
+                        <option value="1">Muy malo - Problemas serios de salud</option>
+                        <option value="2">Malo - Varios problemas de salud</option>
+                        <option value="3">Regular - Algunos problemas</option>
+                        <option value="4">Aceptable - Problemas menores</option>
+                        <option value="5">Bueno - Salud estable</option>
+                        <option value="6">Muy bueno - Buena salud</option>
+                        <option value="7">Excelente - Muy buena salud</option>
+                        <option value="8">Sobresaliente - Salud óptima</option>
+                        <option value="9">Excepcional - Salud superior</option>
+                        <option value="10">Perfecto - Salud ideal</option>
+                    </select>
+                </div>
+                
+                <!-- Botón de Envío -->
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane me-2"></i>Enviar Evaluación
+                </button>
+                
+                <!-- Vista Previa de Resultados -->
+                <div id="result-preview" class="result-preview">
+                    <h4><i class="fas fa-chart-line me-2"></i>Resultados Preliminares</h4>
+                    <div id="result-content"></div>
+                    <div class="mt-3">
+                        <button type="button" class="btn btn-light" onclick="window.location.href='dashboard.html'">
+                            <i class="fas fa-chart-bar me-2"></i>Ver Dashboard Completo
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Variables globales
+        const totalQuestions = 11;
+        let answeredQuestions = 0;
+        
+        // Actualizar progreso
+        function updateProgress() {
+            const form = document.getElementById('survey-form');
+            const questions = form.querySelectorAll('input[required], select[required]');
+            const answered = Array.from(questions).filter(input => {
+                if (input.type === 'radio') {
+                    return form.querySelector(`input[name="${input.name}"]:checked`);
+                }
+                return input.value !== '';
+            });
+            
+            answeredQuestions = answered.length;
+            const progress = (answeredQuestions / totalQuestions) * 100;
+            
+            document.getElementById('current-question').textContent = answeredQuestions;
+            document.getElementById('total-questions').textContent = totalQuestions;
+            document.getElementById('progress-fill').style.width = progress + '%';
+        }
+        
+        // Añadir listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('survey-form');
+            const inputs = form.querySelectorAll('input, select');
+            inputs.forEach(input => {
+                input.addEventListener('change', updateProgress);
+            });
+            updateProgress();
+
+            // Llenar selector de pacientes
+            fetch('http://localhost:9001/api/pacientes')
+                .then(res => res.json())
+                .then(pacientes => {
+                    const selector = document.getElementById('selector-paciente');
+                    selector.innerHTML = '';
+                    pacientes.forEach(p => {
+                        const nombre = (p.nombres ? p.nombres : '') + ' ' + (p.apellidos ? p.apellidos : '');
+                        const label = `${p.id_paciente} ${nombre}`.trim();
+                        const option = document.createElement('option');
+                        option.value = p.id_paciente;
+                        option.textContent = label;
+                        selector.appendChild(option);
+                    });
+                    // Seleccionar paciente por URL o el primero
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const patientId = urlParams.get('id') || selector.options[0].value;
+                    selector.value = patientId;
+                    document.getElementById('patient-id').textContent = patientId;
+                    document.getElementById('id_paciente').value = patientId;
+                });
+
+            // Cambiar id_paciente al cambiar el selector
+            document.getElementById('selector-paciente').addEventListener('change', function() {
+                const pid = this.value;
+                document.getElementById('patient-id').textContent = pid;
+                document.getElementById('id_paciente').value = pid;
+            });
+        });
+        
+        // Función para enviar encuesta
+        function submitSurvey(event) {
+            event.preventDefault();
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Procesando Resultados...';
+            submitButton.disabled = true;
+
+            // Recopilar datos del formulario
+            const formData = new FormData(event.target);
+            const surveyData = {};
+            for (let [key, value] of formData.entries()) {
+                if (key === 'id_paciente') {
+                    surveyData[key] = value;
+                } else {
+                    surveyData[key] = parseInt(value);
+                }
+            }
+
+            fetch('http://localhost:9001/api/encuesta', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(surveyData)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    displayResults(result.resultado);
+                    document.getElementById('result-preview').style.display = 'block';
+                    document.getElementById('result-preview').scrollIntoView({ behavior: 'smooth' });
+                    // Mensaje de éxito
+                    setTimeout(() => {
+                        alert('¡Encuesta guardada exitosamente! Será redirigido al dashboard.');
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                    // Limpiar formulario
+                    event.target.reset();
+                } else {
+                    alert('Error al guardar la encuesta: ' + (result.error || 'Intente nuevamente.'));
+                }
+            })
+            .catch(error => {
+                alert('Error de conexión con el servidor.');
+            })
+            .finally(() => {
+                submitButton.innerHTML = originalText;
+                submitButton.disabled = false;
+            });
+            return false;
+        }
+        
+        // Calcular resultados de la encuesta
+        function calculateResults(data) {
+            // Calcular puntuación total (algoritmo simplificado)
+            const weights = {
+                estres_nivel: -1.5,
+                ansiedad_nivel: -1.5,
+                depresion_nivel: -2.0,
+                calidad_sueno: 1.2,
+                actividad_fisica: 1.0,
+                apoyo_social: 1.3,
+                satisfaccion_vida: 1.5,
+                manejo_emociones: 1.0,
+                estres_trabajo: -0.8,
+                relaciones_familiares: 0.8,
+                autopercepcion_salud: 1.0
+            };
+            
+            let score = 50; // Base neutral
+            
+            for (const [key, value] of Object.entries(data)) {
+                if (key !== 'id_paciente' && weights[key]) {
+                    score += value * weights[key];
+                }
+            }
+            
+            // Normalizar a 0-100
+            score = Math.max(0, Math.min(100, score));
+            
+            // Determinar nivel de riesgo
+            let riskLevel, riskColor, riskText;
+            if (score >= 70) {
+                riskLevel = 'Bajo';
+                riskColor = 'risk-low';
+                riskText = 'Su bienestar mental se encuentra en un nivel saludable.';
+            } else if (score >= 50) {
+                riskLevel = 'Medio';
+                riskColor = 'risk-medium';
+                riskText = 'Se recomienda atención preventiva y seguimiento.';
+            } else {
+                riskLevel = 'Alto';
+                riskColor = 'risk-high';
+                riskText = 'Se recomienda buscar apoyo profesional.';
+            }
+            
+            return {
+                score: Math.round(score),
+                riskLevel,
+                riskColor,
+                riskText,
+                recommendations: generateRecommendations(data, score)
+            };
+        }
+        
+        // Generar recomendaciones personalizadas
+        function generateRecommendations(data, score) {
+            const recommendations = [];
+            
+            if (data.estres_nivel >= 7) {
+                recommendations.push('• Practique técnicas de relajación como respiración profunda');
+            }
+            
+            if (data.actividad_fisica <= 3) {
+                recommendations.push('• Incremente gradualmente su actividad física');
+            }
+            
+            if (data.calidad_sueno <= 4) {
+                recommendations.push('• Establezca una rutina de sueño regular');
+            }
+            
+            if (data.apoyo_social <= 4) {
+                recommendations.push('• Busque fortalecer sus conexiones sociales');
+            }
+            
+            if (score < 50) {
+                recommendations.push('• Considere buscar apoyo profesional');
+            }
+            
+            return recommendations;
+        }
+        
+        // Mostrar resultados
+        function displayResults(results) {
+            const content = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Puntuación de Bienestar: ${results.score}/100</h5>
+                        <div class="risk-indicator ${results.riskColor}">
+                            Nivel de Riesgo: ${results.riskLevel}
+                        </div>
+                        <p class="mt-2">${results.riskText}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Recomendaciones:</h6>
+                        <div class="text-start">
+                            ${results.recommendations.join('<br>')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('result-content').innerHTML = content;
+            
+            // Aquí normalmente enviarías los datos al backend Python
+            console.log('Datos de la encuesta:', { surveyData: event.target, results });
+        }
+        
+        // Validación en tiempo real
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'radio' || e.target.tagName === 'SELECT') {
+                const section = e.target.closest('.question-section');
+                section.style.borderLeft = '5px solid var(--color-exito)';
+                
+                setTimeout(() => {
+                    section.style.borderLeft = '5px solid var(--color-secundario)';
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
