@@ -1,0 +1,71 @@
+{
+  "fecha_reporte": "2025-10-22T14:49:29.961712",
+  "archivos_existentes": {
+    "pacientes_csv": {
+      "existe": true,
+      "tamaño_kb": 1.86
+    },
+    "encuestas_csv": {
+      "existe": true,
+      "tamaño_kb": 4.47
+    },
+    "pacientes_json": {
+      "existe": true,
+      "cantidad_archivos": 22,
+      "archivos": [
+        "registro_PAC001.json",
+        "registro_PAC002.json",
+        "registro_PAC003.json",
+        "registro_PAC004.json",
+        "registro_PAC005.json",
+        "registro_PAC006.json",
+        "registro_PAC007.json",
+        "registro_PAC008.json",
+        "registro_PAC009.json",
+        "registro_PAC010.json"
+      ]
+    },
+    "encuestas_json": {
+      "existe": true,
+      "cantidad_archivos": 122,
+      "archivos": [
+        "encuesta_PAC001_20250804.json",
+        "encuesta_PAC001_20250818.json",
+        "encuesta_PAC001_20250901.json",
+        "encuesta_PAC001_20250907.json",
+        "encuesta_PAC001_20250921.json",
+        "encuesta_PAC001_20251005.json",
+        "encuesta_PAC001_20251019.json",
+        "encuesta_PAC002_20250902.json",
+        "encuesta_PAC002_20250916.json",
+        "encuesta_PAC002_20250921.json"
+      ]
+    },
+    "graficos": {
+      "existe": true,
+      "cantidad_archivos": 20,
+      "archivos": [
+        "barras_dimensiones_20251022.png",
+        "barras_dimensiones_20251022_130453.png",
+        "barras_dimensiones_20251022_130818.png",
+        "barras_dimensiones_20251022_144928.png",
+        "distribucion_riesgo_20251022.png",
+        "distribucion_riesgo_20251022_130454.png",
+        "distribucion_riesgo_20251022_130819.png",
+        "distribucion_riesgo_20251022_144928.png",
+        "heatmap_correlaciones_20251022.png",
+        "heatmap_correlaciones_20251022_130454.png"
+      ]
+    }
+  },
+  "estadisticas": {
+    "total_pacientes": 21,
+    "total_encuestas": 65,
+    "promedio_puntuacion": 63.6,
+    "distribucion_riesgo": {
+      "Medio": 35,
+      "Bajo": 20,
+      "Alto": 10
+    }
+  }
+}

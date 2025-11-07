@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis Visual - Plataforma Bienestar Mental CESDE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --color-primario: #2c5282;
+            --color-secundario: #3182ce;
+            --color-acento: #63b3ed;
+            --color-exito: #38a169;
+            --color-advertencia: #d69e2e;
+            --color-peligro: #e53e3e;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .main-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            margin: 2rem auto;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .content {
+            padding: 2rem;
+        }
+        
+        .chart-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .chart-title {
+            color: var(--color-primario);
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chart-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .chart-description {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            color: #666;
+        }
+        
+        .navbar {
+            background: var(--color-primario) !important;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--color-acento), var(--color-secundario));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .action-buttons {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .btn-action {
+            background: linear-gradient(135deg, var(--color-secundario), var(--color-acento));
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .data-info {
+            background: linear-gradient(135deg, var(--color-exito), #48bb78);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .data-info h5 {
+            margin-bottom: 1rem;
+        }
+        
+        .data-detail {
+            background: rgba(255,255,255,0.2);
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-brain me-2"></i>Bienestar Mental
+            </a>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="fas fa-home me-1"></i>Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="registro.html">
+                        <i class="fas fa-user-plus me-1"></i>Registro
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="encuesta.html">
+                        <i class="fas fa-clipboard-list me-1"></i>Evaluación
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">
+                        <i class="fas fa-chart-line me-1"></i>Dashboard
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="main-container">
+            <!-- Header -->
+            <div class="header">
+                <h1><i class="fas fa-chart-area me-3"></i>Análisis Visual Completo</h1>
+                <p>Visualizaciones generadas con pandas, matplotlib, seaborn y numpy</p>
+            </div>
+            
+            <!-- Contenido -->
+            <div class="content">
+                <!-- Información de Datos -->
+                <div class="data-info">
+                    <h5><i class="fas fa-database me-2"></i>Información del Conjunto de Datos</h5>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="data-detail">
+                                <strong>20</strong> Pacientes Registrados
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="data-detail">
+                                <strong>70</strong> Encuestas Completadas
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="data-detail">
+                                <strong>5</strong> Gráficos Generados
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="data-detail">
+                                <strong>11</strong> Dimensiones Evaluadas
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-2 mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Los datos han sido procesados y analizados usando exclusivamente las librerías 
+                        solicitadas: pandas para manipulación de datos, matplotlib y seaborn para 
+                        visualizaciones, y numpy para cálculos numéricos.
+                    </p>
+                </div>
+                
+                <!-- Gráfico 1: Radar Individual -->
+                <div class="chart-section">
+                    <div class="chart-title">
+                        <i class="fas fa-user-circle me-2"></i>Perfil Individual de Bienestar Mental (PAC001)
+                    </div>
+                    <img src="static/charts/radar_PAC001_20251031.png" alt="Gráfico Radar Individual" class="chart-image">
+                    <div class="chart-description">
+                        <strong>Descripción:</strong> Gráfico radar que muestra el perfil multidimensional de bienestar mental 
+                        del paciente PAC001. Cada eje representa una dimensión evaluada en escala del 1-10. Las áreas más 
+                        amplias indican fortalezas, mientras que las más estrechas señalan áreas de mejora.
+                    </div>
+                </div>
+                
+                <!-- Gráfico 2: Barras por Dimensión -->
+                <div class="chart-section">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-bar me-2"></i>Promedios por Dimensión - Análisis Poblacional
+                    </div>
+                    <img src="static/charts/barras_dimensiones_20251031.png" alt="Gráfico de Barras por Dimensión" class="chart-image">
+                    <div class="chart-description">
+                        <strong>Descripción:</strong> Gráfico de barras que muestra los promedios de cada dimensión del 
+                        bienestar mental para todos los pacientes evaluados. Los colores indican el nivel de la dimensión: 
+                        verde (8-10) = excelente, amarillo (6-7.9) = bueno, rojo (1-5.9) = requiere atención.
+                    </div>
+                </div>
+                
+                <!-- Gráfico 3: Heatmap de Correlaciones -->
+                <div class="chart-section">
+                    <div class="chart-title">
+                        <i class="fas fa-th me-2"></i>Matriz de Correlaciones entre Dimensiones
+                    </div>
+                    <img src="static/charts/heatmap_correlaciones_20251031.png" alt="Heatmap de Correlaciones" class="chart-image">
+                    <div class="chart-description">
+                        <strong>Descripción:</strong> Heatmap que muestra las correlaciones estadísticas entre todas las 
+                        dimensiones evaluadas. Los valores cercanos a +1 (azul) indican correlación positiva fuerte, 
+                        mientras que valores cercanos a -1 (rojo) indican correlación negativa. Esto ayuda a identificar 
+                        qué factores tienden a influirse mutuamente.
+                    </div>
+                </div>
+                
+                <!-- Gráfico 4: Tendencias Temporales -->
+                <div class="chart-section">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-line me-2"></i>Evolución Temporal del Bienestar Mental
+                    </div>
+                    <img src="static/charts/tendencias_general_20251031.png" alt="Gráfico de Tendencias" class="chart-image">
+                    <div class="chart-description">
+                        <strong>Descripción:</strong> Gráfico de líneas que muestra la evolución promedio del bienestar 
+                        mental a lo largo del tiempo para todos los pacientes. La banda gris representa la desviación 
+                        estándar, indicando la variabilidad de las puntuaciones en cada periodo.
+                    </div>
+                </div>
+                
+                <!-- Gráfico 5: Distribución de Riesgo -->
+                <div class="chart-section">
+                    <div class="chart-title">
+                        <i class="fas fa-pie-chart me-2"></i>Distribución de Niveles de Riesgo y Puntuaciones
+                    </div>
+                    <img src="static/charts/distribucion_riesgo_20251031.png" alt="Distribución de Riesgo" class="chart-image">
+                    <div class="chart-description">
+                        <strong>Descripción:</strong> Combinación de gráfico circular y histograma. El gráfico circular 
+                        muestra la distribución porcentual de pacientes por nivel de riesgo (Alto, Medio, Bajo). 
+                        El histograma muestra la distribución de las puntuaciones totales de bienestar, con la línea 
+                        roja indicando el promedio poblacional.
+                    </div>
+                </div>
+                
+                <!-- Información Técnica -->
+                <div class="chart-section">
+                    <div class="chart-title">
+                        <i class="fas fa-code me-2"></i>Información Técnica
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-tools me-2"></i>Tecnologías Utilizadas</h6>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span><i class="fab fa-python me-2"></i>Python</span>
+                                    <span class="badge bg-primary">3.12+</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span><i class="fas fa-table me-2"></i>Pandas</span>
+                                    <span class="badge bg-success">Análisis de Datos</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span><i class="fas fa-chart-area me-2"></i>Matplotlib</span>
+                                    <span class="badge bg-warning">Visualización</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span><i class="fas fa-palette me-2"></i>Seaborn</span>
+                                    <span class="badge bg-info">Gráficos Estadísticos</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span><i class="fas fa-calculator me-2"></i>NumPy</span>
+                                    <span class="badge bg-secondary">Cálculos Numéricos</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-database me-2"></i>Archivos de Datos Generados</h6>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <i class="fas fa-file-csv me-2"></i>
+                                    <code>datos/procesados/pacientes.csv</code>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-file-csv me-2"></i>
+                                    <code>datos/procesados/encuestas.csv</code>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-folder me-2"></i>
+                                    <code>datos/pacientes/</code> (20 archivos JSON)
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-folder me-2"></i>
+                                    <code>datos/encuestas/</code> (56 archivos JSON)
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-images me-2"></i>
+                                    <code>frontend/static/charts/</code> (5 gráficos PNG)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Botones de Acción -->
+                <div class="action-buttons">
+                    <a href="dashboard.html" class="btn-action">
+                        <i class="fas fa-chart-line me-2"></i>Ver Dashboard
+                    </a>
+                    <a href="encuesta.html" class="btn-action">
+                        <i class="fas fa-plus me-2"></i>Nueva Evaluación
+                    </a>
+                    <a href="registro.html" class="btn-action">
+                        <i class="fas fa-user-plus me-2"></i>Registrar Paciente
+                    </a>
+                    <button class="btn-action" onclick="regenerarGraficos()">
+                        <i class="fas fa-redo me-2"></i>Regenerar Gráficos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Función para regenerar gráficos
+        function regenerarGraficos() {
+            // Mostrar mensaje de carga
+            const loadingMsg = document.createElement('div');
+            loadingMsg.className = 'alert alert-info position-fixed';
+            loadingMsg.style.cssText = 'top: 20px; right: 20px; z-index: 1050; min-width: 300px;';
+            loadingMsg.innerHTML = `
+                <i class="fas fa-spinner fa-spin me-2"></i>
+                Regenerando gráficos con datos actualizados...
+            `;
+            document.body.appendChild(loadingMsg);
+            
+            // Simular regeneración (en implementación real se llamaría al backend)
+            setTimeout(() => {
+                loadingMsg.remove();
+                
+                // Mostrar mensaje de éxito
+                const successMsg = document.createElement('div');
+                successMsg.className = 'alert alert-success position-fixed';
+                successMsg.style.cssText = 'top: 20px; right: 20px; z-index: 1050; min-width: 300px;';
+                successMsg.innerHTML = `
+                    <i class="fas fa-check-circle me-2"></i>
+                    Gráficos regenerados exitosamente
+                    <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+                `;
+                document.body.appendChild(successMsg);
+                
+                // Recargar página para mostrar nuevos gráficos
+                setTimeout(() => {
+                    window.location.reload();
+                }, 2000);
+            }, 3000);
+        }
+        
+        // Agregar timestamps a las imágenes para evitar cache
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('.chart-image');
+            const timestamp = new Date().getTime();
+            
+            images.forEach(img => {
+                const src = img.src;
+                if (!src.includes('?')) {
+                    img.src = src + '?t=' + timestamp;
+                }
+            });
+        });
+        
+        // Función para ver imagen en tamaño completo
+        document.querySelectorAll('.chart-image').forEach(img => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', function() {
+                const modal = document.createElement('div');
+                modal.className = 'modal fade';
+                modal.innerHTML = `
+                    <div class="modal-dialog modal-xl">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Vista Ampliada</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body text-center">
+                                <img src="${this.src}" class="img-fluid" alt="Gráfico ampliado">
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                
+                const modalInstance = new bootstrap.Modal(modal);
+                modalInstance.show();
+                
+                modal.addEventListener('hidden.bs.modal', function() {
+                    modal.remove();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

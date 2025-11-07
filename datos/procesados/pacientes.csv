@@ -1,0 +1,17 @@
+id_paciente,nombres,apellidos,edad,genero,programa_academico,semestre,telefono,email,fecha_registro
+PAC001,,,20,masculino,,0,3001234567.0,tygfr@gmail.com,2025-11-05T11:54:02.629035
+PAC002,,,21,masculino,,0,3013334545.0,gtfy@gmail.com,2025-11-05T12:04:32.713687
+PAC003,,,20,masculino,,0,3111222233.0,nbhy@gmail.com,2025-11-05T12:41:12.241195
+PAC004,,,20,masculino,,0,3008889911.0,bnhy@gmail.com,2025-11-05T13:09:25.776023
+PAC005,,,19,masculino,,0,3004555656.0,gytb@gmail.com,2025-11-05T14:25:26.082086
+PAC006,,,19,femenino,,0,3004556767.0,njhuy@gmail.com,2025-11-05T14:46:30.767569
+PAC007,,,20,femenino,,0,3002445656.0,bgyn@gmail.com,2025-11-05T15:03:53.501911
+PAC008,,,20,masculino,,0,3004555555.0,hyuta@gmail.com,2025-11-05T16:44:52.832564
+PAC009,Jose ,Julio,20,masculino,,0,,vbfg@mail.com,2025-11-05T21:17:14.905144
+PAC010,Melissa ,Gutierrez,21,femenino,,0,3002123434.0,vnbh@gmail.com,2025-11-06T11:26:13.697680
+PAC011,Melissa ,Uribe,23,femenino,,0,3003004545.0,gbhd@gmail.com,2025-11-06T11:36:28.402515
+PAC012,Angel ,Rojas,21,masculino,,0,3009098989.0,gbhc@gmail.com,2025-11-06T11:47:36.162286
+PAC013,Julieta ,Grisales,20,femenino,,0,3000002222.0,hbndh@gmail.com,2025-11-06T14:35:10.949510
+PAC014,Antonio ,Recio,21,masculino,,0,3004567899.0,ghbv@gmail.com,2025-11-06T15:55:34.640501
+PAC015,Toby ,Tabares,19,masculino,,0,3212121456.0,hubny@gmail.com,2025-11-06T16:22:59.442484
+PAC016,Wilson ,Werner,22,masculino,,0,3005667898,hbhgn@gmail.com,2025-11-07T09:18:55.104628

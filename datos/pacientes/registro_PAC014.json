@@ -1,0 +1,12 @@
+{
+  "id_paciente": "PAC014",
+  "nombres": "Antonio ",
+  "apellidos": "Recio",
+  "edad": 21,
+  "genero": "masculino",
+  "programa_academico": "",
+  "semestre": 0,
+  "telefono": "3004567899",
+  "email": "ghbv@gmail.com",
+  "fecha_registro": "2025-11-06T15:55:34.640501"
+}

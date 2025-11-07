@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Plataforma Bienestar Mental CESDE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js solo requiere el script, no la hoja de estilos -->
+    <style>
+        /* Limitar imagen principal del gráfico y evitar espacio vacío */
+        #main-chart img, #header-radar-img-container img {
+            max-width: 450px;
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: contain;
+            display: block;
+                <!-- Tarjetas principales y plan de seguimiento alineados horizontalmente -->
+                <div class="main-metrics-row" style="display: flex; flex-direction: row; gap: 1.2rem; justify-content: center; align-items: stretch; margin-bottom: 1.5rem;">
+                    <div class="metric-card" style="flex: 1; min-width: 220px; max-width: 320px;">
+                        <div class="metric-title">
+                            <i class="fas fa-exclamation-triangle me-2"></i>Nivel de Riesgo
+                        </div>
+                        <div class="metric-value" style="font-size: 1.5rem;">
+                            <div class="risk-indicator risk-low" id="risk-level">Bajo</div>
+                        </div>
+                        <div class="metric-description">Evaluación de factores de riesgo</div>
+                    </div>
+                    <div class="metric-card" style="flex: 1; min-width: 220px; max-width: 320px;">
+                        <div class="metric-title">
+                            <i class="fas fa-brain me-2"></i>Estado Emocional
+                        </div>
+                        <div class="metric-value" id="emotional-state">Estable</div>
+                        <div class="metric-description">Análisis de estado actual</div>
+                        <div class="trend-indicator">
+                            <i class="fas fa-minus trend-stable me-2"></i>
+                            <span>Sin cambios significativos</span>
+                        </div>
+                    </div>
+                    <div class="metric-card" style="flex: 1; min-width: 220px; max-width: 320px;">
+                        <div class="metric-title">
+                            <i class="fas fa-star me-2"></i>Recomendaciones
+                        </div>
+                        <div class="metric-value" id="recommendations-count">4</div>
+                        <div class="metric-description">Sugerencias personalizadas</div>
+                    </div>
+                    <!-- Plan de Seguimiento -->
+                    <div class="metric-card" style="flex: 1; min-width: 220px; max-width: 320px; background: #f8f9fa;">
+                        <div class="metric-title">
+                            <i class="fas fa-calendar-check me-2"></i>Plan de Seguimiento
+                        </div>
+                        <div class="metric-description" style="margin-bottom: 0.7rem;">Próxima Evaluación: <span style="font-weight:bold; color:var(--color-secundario);">7 días</span></div>
+                        <div class="metric-description" style="margin-bottom: 0.7rem;">Objetivo Principal: <span style="font-weight:bold; color:var(--color-secundario);">Reducir Estrés</span></div>
+                        <div class="metric-description">Meta de Puntuación: <span style="font-weight:bold; color:var(--color-secundario);">85/100</span></div>
+                    </div>
+                </div>
+            max-height: 350px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        :root {
+            --color-primario: #2c5282;
+            --color-secundario: #3182ce;
+            --color-acento: #63b3ed;
+            --color-exito: #38a169;
+            --color-advertencia: #d69e2e;
+            --color-peligro: #e53e3e;
+            --color-info: #3182ce;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .dashboard-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            margin: 2rem auto;
+            overflow: hidden;
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        /* Imagen radar arriba del selector */
+        .header-radar-img {
+            max-width: 350px;
+            width: 100%;
+            height: auto;
+            max-height: 250px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 1rem auto;
+        }
+        }
+        
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .patient-info {
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .info-item {
+            text-align: center;
+            margin: 0.5rem;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .info-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .dashboard-content {
+            padding: 2rem;
+        }
+        
+        .metric-card {
+            background: white;
+            border-radius: 12px;
+            padding: 0.7rem 0.7rem 0.7rem 0.7rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+            border-left: 3px solid var(--color-acento);
+            transition: all 0.3s ease;
+            height: 100%;
+            margin-bottom: 0.2rem;
+            min-width: 220px;
+            max-width: 320px;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .metric-title {
+            color: var(--color-primario);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--color-secundario);
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .metric-description {
+            color: #666;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 0.7rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+            margin-bottom: 0.7rem;
+            position: relative;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        
+        .chart-title {
+            color: var(--color-primario);
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #main-chart img, #trends-chart img {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .chart-placeholder {
+            height: 400px;
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #6c757d;
+        }
+        
+        .chart-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .recommendations-section {
+            background: linear-gradient(135deg, var(--color-exito), #48bb78);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .recommendations-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .recommendation-item {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid white;
+        }
+        
+        .risk-indicator {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .risk-low { 
+            background: var(--color-exito); 
+            color: white; 
+        }
+        
+        .risk-medium { 
+            background: var(--color-advertencia); 
+            color: white; 
+        }
+        
+        .risk-high { 
+            background: var(--color-peligro); 
+            color: white; 
+        }
+        
+        .progress-ring {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+        }
+        
+        .progress-ring svg {
+            transform: rotate(-90deg);
+            width: 120px;
+            height: 120px;
+        }
+        
+        .progress-ring circle {
+            fill: none;
+            stroke-width: 8;
+            r: 50;
+            cx: 60;
+            cy: 60;
+        }
+        
+        .progress-ring .background {
+            stroke: #e2e8f0;
+        }
+        
+        .progress-ring .progress {
+            stroke: var(--color-acento);
+            stroke-linecap: round;
+            stroke-dasharray: 314;
+            stroke-dashoffset: 314;
+            transition: stroke-dashoffset 2s ease;
+        }
+        
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primario);
+        }
+        
+        .navbar {
+            background: var(--color-primario) !important;
+        }
+        
+        .action-buttons {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .btn-action {
+            background: linear-gradient(135deg, var(--color-secundario), var(--color-acento));
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .trend-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+        
+        .trend-up {
+            color: var(--color-exito);
+        }
+        
+        .trend-down {
+            color: var(--color-peligro);
+        }
+        
+        .trend-stable {
+            color: var(--color-advertencia);
+        }
+        
+        .detailed-metrics {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 0.7rem;
+            margin-bottom: 0.7rem;
+        }
+        
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+        
+        .metric-name {
+            font-weight: 600;
+            color: var(--color-primario);
+        }
+        
+        .metric-bar {
+            flex: 1;
+            margin: 0 1rem;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .metric-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-acento), var(--color-secundario));
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+        
+        .metric-score {
+            font-weight: bold;
+            color: var(--color-secundario);
+            min-width: 40px;
+            text-align: right;
+        }
+        
+        .alert-custom {
+            border: none;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, rgba(56, 161, 105, 0.1), rgba(72, 187, 120, 0.1));
+            border-left: 4px solid var(--color-exito);
+        }
+        
+        .alert-warning {
+            background: linear-gradient(135deg, rgba(214, 158, 46, 0.1), rgba(236, 201, 75, 0.1));
+            border-left: 4px solid var(--color-advertencia);
+        }
+        
+        .alert-danger {
+            background: linear-gradient(135deg, rgba(229, 62, 62, 0.1), rgba(252, 129, 129, 0.1));
+            border-left: 4px solid var(--color-peligro);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-brain me-2"></i>Bienestar Mental
+            </a>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="fas fa-home me-1"></i>Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="registro.html">
+                        <i class="fas fa-user-plus me-1"></i>Registro
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="encuesta.html">
+                        <i class="fas fa-clipboard-list me-1"></i>Evaluación
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="analisis.html">
+                        <i class="fas fa-chart-area me-1"></i>Análisis Visual
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="dashboard-container">
+            <!-- Header del Dashboard -->
+            <div class="dashboard-header">
+                <h1><i class="fas fa-chart-line me-3"></i>Dashboard de Bienestar Mental</h1>
+                <p>Análisis completo del estado de bienestar emocional</p>
+                <!-- Imagen radar arriba del selector -->
+                <div id="header-radar-img-container"></div>
+                <!-- Selector de Paciente -->
+                <div class="patient-selector mb-3">
+                    <label for="patient-select" class="form-label">
+                        <i class="fas fa-user me-2"></i>Seleccionar Paciente:
+                    </label>
+                    <select class="form-select" id="patient-select" onchange="cambiarPaciente()">
+                        <!-- Opciones generadas dinámicamente por poblarSelectorPacientes() -->
+                    </select>
+                </div>
+                <!-- Info paciente seleccionada -->
+                <div class="row mb-3" style="justify-content: center;">
+                    <div class="col-auto">
+                        <span class="fw-bold">Paciente seleccionado:</span> <span id="patient-id">-</span>
+                    </div>
+                    <div class="col-auto">
+                        <span class="fw-bold">Última evaluación:</span> <span id="last-evaluation">-</span>
+                    </div>
+                    <div class="col-auto">
+                        <span class="fw-bold">Total evaluaciones:</span> <span id="total-evaluations">-</span>
+                    </div>
+                    <div class="col-auto">
+                        <span class="fw-bold">Puntuación total:</span> <span id="overall-score">-</span>
+                    </div>
+                </div>
+                
+                            <div id="metric-rows"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tarjetas principales eliminadas -->
+                </div>
+                
+                <!-- Análisis Detallado -->
+                <div class="row">
+                    <div class="col-lg-8">
+                        <!-- Gráfico Principal -->
+                        <div class="chart-container">
+                            <div class="chart-title">
+                                <i class="fas fa-chart-bar me-2"></i>Análisis Multidimensional de Bienestar
+                            </div>
+                            <div id="main-chart"></div>
+                        </div>
+                        
+                        <!-- Evolución Temporal -->
+                        <div class="chart-container">
+                            <div class="chart-title">
+                                <i class="fas fa-chart-pie me-2"></i>Distribución de Niveles de Riesgo
+                            </div>
+                            <div id="risk-donut-container" style="display: flex; justify-content: center; align-items: center; width: 100%;">
+                                <canvas id="riskDonutChart" style="width:320px; height:320px; margin: 0 auto; display: block;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <!-- Alertas y Notificaciones -->
+                        <div class="mb-4">
+                            <h5 class="mb-3"><i class="fas fa-bell me-2"></i>Alertas del Sistema</h5>
+                            
+                            <div class="alert alert-success alert-custom">
+                                <i class="fas fa-check-circle me-2"></i>
+                                <strong>Fortaleza Identificada:</strong> Excelente apoyo social y calidad de sueño.
+                            </div>
+                            
+                            <div class="alert alert-warning alert-custom">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <strong>Área de Atención:</strong> Considere aumentar la actividad física regular.
+                            </div>
+                            
+                            <div class="alert alert-danger alert-custom">
+                                <i class="fas fa-heart me-2"></i>
+                                <strong>Seguimiento:</strong> Se recomienda evaluación profesional para manejo del estrés.
+                            </div>
+                        </div>
+                        
+                        <!-- Tendencias Históricas eliminada -->
+                    </div>
+                </div>
+                
+                <!-- Recomendaciones Personalizadas -->
+                <div class="recommendations-section">
+                    <div class="recommendations-title">
+                        <i class="fas fa-lightbulb me-2"></i>Recomendaciones Personalizadas
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="recommendation-item">
+                                <h6><i class="fas fa-dumbbell me-2"></i>Actividad Física</h6>
+                                <p>Incorpore 30 minutos de caminata diaria. Esto puede reducir significativamente los niveles de estrés.</p>
+                            </div>
+                            
+                            <div class="recommendation-item">
+                                <h6><i class="fas fa-meditation me-2"></i>Técnicas de Relajación</h6>
+                                <p>Practique respiración profunda o meditación mindfulness 10 minutos antes de dormir.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="recommendation-item">
+                                <h6><i class="fas fa-users me-2"></i>Apoyo Social</h6>
+                                <p>Continúe fortaleciendo sus relaciones sociales. Su red de apoyo es una fortaleza importante.</p>
+                            </div>
+                            
+                            <div class="recommendation-item">
+                                <h6><i class="fas fa-user-md me-2"></i>Seguimiento Profesional</h6>
+                                <p>Considere programar una consulta con un profesional de salud mental para estrategias personalizadas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Próximos Pasos (eliminado, ahora integrado en la fila principal) -->
+                
+                <!-- Botones de Acción -->
+                <div class="action-buttons">
+                    <a href="encuesta.html" class="btn-action">
+                        <i class="fas fa-redo me-2"></i>Nueva Evaluación
+                    </a>
+                    <a href="#" class="btn-action" onclick="downloadReport()">
+                        <i class="fas fa-download me-2"></i>Descargar Reporte
+                    </a>
+                    <a href="#" class="btn-action" onclick="scheduleFollowUp()">
+                        <i class="fas fa-calendar-plus me-2"></i>Programar Seguimiento
+                    </a>
+                    <a href="registro.html" class="btn-action">
+                        <i class="fas fa-edit me-2"></i>Actualizar Información
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        // --- INTEGRACIÓN CON BACKEND Y DATOS SIMULADOS ---
+        let pacientes = [];
+        let encuestas = [];
+        let dashboardData = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchPacientesYEncuestas().then(() => {
+                poblarSelectorPacientes();
+                const urlParams = new URLSearchParams(window.location.search);
+                let patientId = urlParams.get('patient');
+                if (!patientId && pacientes.length > 0) patientId = pacientes[0].id_paciente;
+                if (!patientId && pacientes.length === 0) {
+                    document.getElementById('patient-id').textContent = '';
+                    showNotification('No hay pacientes registrados.', 'warning');
+                    return;
+                }
+                document.getElementById('patient-id').textContent = patientId;
+                mostrarDatosPaciente(patientId);
+            });
+        });
+
+        function fetchPacientesYEncuestas() {
+            return Promise.all([
+                fetch('http://localhost:9001/api/pacientes').then(r => r.json()).then(data => { pacientes = data; }),
+                fetch('http://localhost:9001/api/encuestas').then(r => r.json()).then(data => { encuestas = data; })
+            ]).catch(() => {
+                pacientes = [];
+                encuestas = [];
+            });
+        }
+
+        function poblarSelectorPacientes() {
+            const select = document.getElementById('patient-select');
+            select.innerHTML = '';
+            if (pacientes.length > 0) {
+                pacientes.forEach(p => {
+                    if (p.id_paciente && String(p.id_paciente).trim() !== '') {
+                        const opt = document.createElement('option');
+                        opt.value = p.id_paciente;
+                        let nombre = (p.nombres && String(p.nombres).trim() !== '' && p.nombres !== 'NaN') ? p.nombres : '';
+                        let apellido = (p.apellidos && String(p.apellidos).trim() !== '' && p.apellidos !== 'NaN') ? p.apellidos : '';
+                        let label = `${p.id_paciente}`;
+                        if (nombre || apellido) {
+                            label += ` - ${nombre} ${apellido}`;
+                        }
+                        opt.textContent = label.trim();
+                        select.appendChild(opt);
+                    }
+                });
+            } else {
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.textContent = 'No hay pacientes registrados';
+                select.appendChild(opt);
+            }
+        }
+
+        function mostrarDatosPaciente(patientId) {
+            let paciente = pacientes.find(p => p.id_paciente === patientId);
+            let encuestasPaciente = encuestas.filter(e => e.id_paciente === patientId);
+            // Cambiar imagen del gráfico radar arriba del selector SOLO si existe
+            const headerRadarContainer = document.getElementById('header-radar-img-container');
+            headerRadarContainer.innerHTML = "";
+            if (patientId) {
+                const imgPath = `static/charts/radar_${patientId}_20251031.png`;
+                fetch(imgPath, { method: 'HEAD' })
+                    .then(res => {
+                        if (res.ok) {
+                            const img = document.createElement('img');
+                            img.src = imgPath;
+                            img.alt = `Gráfico Radar de Bienestar Mental - ${patientId}`;
+                            img.className = "header-radar-img";
+                            headerRadarContainer.appendChild(img);
+                        } else {
+                            headerRadarContainer.innerHTML = "";
+                        }
+                    })
+                    .catch(() => {
+                        headerRadarContainer.innerHTML = "";
+                    });
+            } else {
+                headerRadarContainer.innerHTML = "";
+            }
+            // Cambiar imagen del gráfico radar en Análisis Multidimensional SOLO si existe
+            const mainChart = document.getElementById('main-chart');
+            mainChart.innerHTML = "";
+            if (patientId) {
+                const imgPath = `static/charts/radar_${patientId}_20251031.png`;
+                fetch(imgPath, { method: 'HEAD' })
+                    .then(res => {
+                        if (res.ok) {
+                            const img = document.createElement('img');
+                            img.src = imgPath;
+                            img.alt = `Gráfico Radar de Bienestar Mental - ${patientId}`;
+                            img.style.maxWidth = "350px";
+                            img.style.width = "100%";
+                            img.style.height = "auto";
+                            mainChart.appendChild(img);
+                        } else {
+                            mainChart.innerHTML = "";
+                        }
+                    })
+                    .catch(() => {
+                        mainChart.innerHTML = "";
+                    });
+            } else {
+                mainChart.innerHTML = "";
+            }
+                // Renderizar gráfica de dona de riesgos
+                renderRiskDonut(encuestasPaciente);
+
+            // Cambiar imagen del gráfico de Evolución Temporal según paciente (buscar imagen más reciente)
+            const trendsChart = document.getElementById('trends-chart');
+            trendsChart.innerHTML = "";
+            if (patientId) {
+                const fechas = ['20251106', '20251105', '20251031', '20251022'];
+                let intentos = fechas.map(fecha => `static/charts/tendencias_${patientId}_${fecha}.png`);
+                intentos.unshift(`static/charts/tendencias_${patientId}.png`);
+                (function probarSiguiente(idx) {
+                    if (idx >= intentos.length) {
+                        mostrarGraficoGeneralTrends(trendsChart);
+                        return;
+                    }
+                    fetch(intentos[idx], { method: 'HEAD' })
+                        .then(res => {
+                            if (res.ok) {
+                                const img = document.createElement('img');
+                                img.src = intentos[idx];
+                                img.alt = `Gráfico de Tendencias Temporales - ${patientId}`;
+                                img.style.width = "100%";
+                                img.style.height = "auto";
+                                img.style.maxHeight = "300px";
+                                img.style.objectFit = "contain";
+                                trendsChart.appendChild(img);
+                            } else {
+                                probarSiguiente(idx + 1);
+                            }
+                        })
+                        .catch(() => probarSiguiente(idx + 1));
+                })(0);
+            } else {
+                mostrarGraficoGeneralTrends(trendsChart);
+            }
+
+            function mostrarGraficoGeneralTrends(container) {
+                container.innerHTML = "";
+                const img = document.createElement('img');
+                img.src = "static/charts/tendencias_general_20251022.png";
+                img.alt = "Gráfico de Tendencias Temporales";
+                img.style.width = "100%";
+                img.style.height = "auto";
+                img.style.maxHeight = "300px";
+                img.style.objectFit = "contain";
+                container.appendChild(img);
+            }
+            if (paciente && encuestasPaciente.length > 0) {
+                // Tomar la última encuesta
+                let ultima = encuestasPaciente[encuestasPaciente.length - 1];
+                dashboardData = {
+                    overallScore: ultima.puntuacion_total || 75,
+                    riskLevel: ultima.nivel_riesgo || 'Medio',
+                    emotionalState: 'Estable',
+                    lastEvaluation: (ultima.fecha_encuesta || paciente.fecha_registro || new Date().toLocaleDateString('es-ES')).split('T')[0],
+                    totalEvaluations: encuestasPaciente.length,
+                    metrics: {
+                        stress: ultima.estres_nivel || 3,
+                        anxiety: ultima.ansiedad_nivel || 4,
+                        depression: ultima.depresion_nivel || 2,
+                        sleep: ultima.calidad_sueno || 8,
+                        exercise: ultima.actividad_fisica || 6,
+                        social: ultima.apoyo_social || 8.5,
+                        satisfaction: ultima.satisfaccion_vida || 7.5
+                    }
+                };
+                // Actualizar campos de la UI con los datos del paciente
+                document.getElementById('last-evaluation').textContent = dashboardData.lastEvaluation;
+                document.getElementById('total-evaluations').textContent = dashboardData.totalEvaluations;
+                document.getElementById('overall-score').textContent = dashboardData.overallScore;
+            } else {
+                // Simulado
+                dashboardData = {
+                    overallScore: 75,
+                    riskLevel: 'Medio',
+                    emotionalState: 'Estable',
+                    lastEvaluation: new Date().toLocaleDateString('es-ES'),
+                    totalEvaluations: 1,
+                    metrics: {
+                        stress: 3,
+                        anxiety: 4,
+                        depression: 2,
+                        sleep: 8,
+                        exercise: 6,
+                        social: 8.5,
+                        satisfaction: 7.5
+                    }
+                };
+                document.getElementById('last-evaluation').textContent = '-';
+                document.getElementById('total-evaluations').textContent = '-';
+                document.getElementById('overall-score').textContent = '-';
+            }
+            actualizarDashboard();
+        }
+
+        function actualizarDashboard() {
+            document.getElementById('last-evaluation').textContent = dashboardData.lastEvaluation;
+            document.getElementById('total-evaluations').textContent = dashboardData.totalEvaluations;
+            document.getElementById('overall-score').textContent = dashboardData.overallScore;
+            // Nivel de riesgo
+            document.getElementById('risk-level').textContent = dashboardData.riskLevel;
+            const riskElement = document.getElementById('risk-level');
+            riskElement.className = `risk-indicator risk-${dashboardData.riskLevel.toString().toLowerCase()}`;
+            // Estado emocional
+            document.getElementById('emotional-state').textContent = dashboardData.emotionalState;
+            // Recomendaciones
+            document.getElementById('recommendations-count').textContent = dashboardData.recommendations ? dashboardData.recommendations.length : 4;
+            // Puntuaciones por dimensión
+            renderMetricRows();
+            animateProgressRing();
+        }
+
+        function cambiarPaciente() {
+            const select = document.getElementById('patient-select');
+            const patientId = select.value;
+            // Mostrar nombre y apellido en el dashboard si existen
+            const paciente = pacientes.find(p => p.id_paciente === patientId);
+            let nombre = (paciente && paciente.nombres && String(paciente.nombres).trim() !== '' && paciente.nombres !== 'NaN') ? paciente.nombres : '';
+            let apellido = (paciente && paciente.apellidos && String(paciente.apellidos).trim() !== '' && paciente.apellidos !== 'NaN') ? paciente.apellidos : '';
+            let label = `${patientId}`;
+            if (nombre || apellido) {
+                label += ` - ${nombre} ${apellido}`;
+            }
+            document.getElementById('patient-id').textContent = label.trim();
+            mostrarDatosPaciente(patientId);
+                // Renderizar gráfica de dona de riesgos
+                const encuestasPaciente = encuestas.filter(e => e.id_paciente === patientId);
+                renderRiskDonut(encuestasPaciente);
+            // Forzar actualización de métricas y visualizaciones
+            setTimeout(() => {
+                actualizarDashboard();
+            }, 100);
+        }
+        
+        // Animar anillo de progreso
+        // Renderizar gráfica de dona de riesgos
+        function renderRiskDonut(encuestasPaciente) {
+            const canvas = document.getElementById('riskDonutChart');
+            if (!canvas) {
+                console.error('No se encontró el canvas riskDonutChart');
+                return;
+            }
+            let ctx;
+            try {
+                ctx = canvas.getContext('2d');
+            } catch (err) {
+                console.error('Error obteniendo el contexto 2D del canvas:', err);
+                return;
+            }
+            if (!ctx) {
+                console.error('No se pudo obtener el contexto 2D del canvas');
+                return;
+            }
+            // Contar niveles de riesgo
+            const riesgos = { 'Bajo': 0, 'Medio': 0, 'Alto': 0 };
+            encuestasPaciente.forEach(e => {
+                if (e.nivel_riesgo in riesgos) riesgos[e.nivel_riesgo]++;
+            });
+            const total = Object.values(riesgos).reduce((a, b) => a + b, 0);
+            console.log('Datos para la gráfica de dona:', riesgos, 'Total:', total);
+            const data = {
+                labels: ['Bajo', 'Medio', 'Alto'],
+                datasets: [{
+                    data: [riesgos['Bajo'], riesgos['Medio'], riesgos['Alto']],
+                    backgroundColor: ['#38a169', '#d69e2e', '#e53e3e'],
+                    borderWidth: 2
+                }]
+            };
+            const options = {
+                responsive: false,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right' },
+                    title: {
+                        display: true,
+                        text: 'Distribución de Niveles de Riesgo'
+                    }
+                }
+            };
+            // Destruir gráfico anterior si existe
+            if (window.riskDonutChart) {
+                try {
+                    window.riskDonutChart.destroy();
+                } catch (err) {
+                    console.error('Error destruyendo el gráfico anterior:', err);
+                }
+            }
+            try {
+                window.riskDonutChart = new Chart(ctx, { type: 'doughnut', data, options });
+                console.log('Gráfica de dona creada correctamente');
+            } catch (err) {
+                console.error('Error creando la gráfica de dona:', err);
+            }
+        }
+        function animateProgressRing() {
+            const progressRing = document.getElementById('score-progress');
+            const score = dashboardData.overallScore;
+            const circumference = 2 * Math.PI * 50; // r = 50
+            const offset = circumference - (score / 100) * circumference;
+            
+            setTimeout(() => {
+                progressRing.style.strokeDashoffset = offset;
+            }, 500);
+        }
+        
+        // Configurar barras de métricas
+            // Renderizar métricas detalladas dinámicamente
+            function renderMetricRows() {
+                const metrics = dashboardData.metrics;
+                const metricInfo = [
+                    { key: 'stress', label: 'Nivel de Estrés', max: 10 },
+                    { key: 'anxiety', label: 'Ansiedad', max: 10 },
+                    { key: 'depression', label: 'Estado Depresivo', max: 10 },
+                    { key: 'sleep', label: 'Calidad del Sueño', max: 10 },
+                    { key: 'exercise', label: 'Actividad Física', max: 10 },
+                    { key: 'social', label: 'Apoyo Social', max: 10 },
+                    { key: 'satisfaction', label: 'Satisfacción Vital', max: 10 }
+                ];
+                const container = document.getElementById('metric-rows');
+                container.innerHTML = '';
+                metricInfo.forEach((m, idx) => {
+                    let value = metrics[m.key] || 0;
+                    let percent = Math.round((value / m.max) * 100);
+                    // Crear fila de métrica
+                    const row = document.createElement('div');
+                    row.className = 'metric-row';
+                    row.innerHTML = `
+                        <div class="metric-name">${m.label}</div>
+                        <div class="metric-bar"><div class="metric-fill" style="width: 0%"></div></div>
+                        <div class="metric-score">${value}/${m.max}</div>
+                    `;
+                    container.appendChild(row);
+                    // Animar barra
+                    setTimeout(() => {
+                        row.querySelector('.metric-fill').style.width = percent + '%';
+                    }, idx * 200 + 100);
+                });
+            }
+        
+        // Función para descargar reporte
+        function downloadReport() {
+            // Simular descarga de reporte
+            const reportData = {
+                patientId: document.getElementById('patient-id').textContent,
+                date: new Date().toISOString(),
+                score: dashboardData.overallScore,
+                metrics: dashboardData.metrics,
+                recommendations: [
+                    'Incorporar actividad física regular',
+                    'Practicar técnicas de relajación',
+                    'Mantener rutina de sueño',
+                    'Continuar fortaleciendo apoyo social'
+                ]
+            };
+            
+            const blob = new Blob([JSON.stringify(reportData, null, 2)], 
+                                { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `reporte-bienestar-${reportData.patientId}-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            // Mostrar notificación
+            showNotification('Reporte descargado exitosamente', 'success');
+        }
+        
+        // Función para programar seguimiento
+        function scheduleFollowUp() {
+            const followUpDate = new Date();
+            followUpDate.setDate(followUpDate.getDate() + 7);
+            
+            showNotification(`Seguimiento programado para ${followUpDate.toLocaleDateString('es-ES')}`, 'info');
+        }
+        
+        // Mostrar notificaciones
+        function showNotification(message, type = 'info') {
+            const alertClass = type === 'success' ? 'alert-success' : 
+                              type === 'warning' ? 'alert-warning' : 
+                              type === 'error' ? 'alert-danger' : 'alert-info';
+            
+            const notification = document.createElement('div');
+            notification.className = `alert ${alertClass} alert-custom position-fixed`;
+            notification.style.cssText = `
+                top: 20px; 
+                right: 20px; 
+                z-index: 1050; 
+                min-width: 300px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-info-circle me-2"></i>${message}
+                <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remover después de 5 segundos
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+        
+        // Función para cambiar de paciente
+        function cambiarPaciente() {
+            const select = document.getElementById('patient-select');
+            const pacienteId = select.value;
+            if (!pacienteId) return;
+            // Actualizar la información mostrada
+            const paciente = pacientes.find(p => p.id_paciente === pacienteId);
+            let nombre = (paciente && paciente.nombres && String(paciente.nombres).trim() !== '' && paciente.nombres !== 'NaN') ? paciente.nombres : '';
+            let apellido = (paciente && paciente.apellidos && String(paciente.apellidos).trim() !== '' && paciente.apellidos !== 'NaN') ? paciente.apellidos : '';
+            let label = `${pacienteId}`;
+            if (nombre || apellido) {
+                label += ` - ${nombre} ${apellido}`;
+            }
+            document.getElementById('patient-id').textContent = label.trim();
+            mostrarDatosPaciente(pacienteId);
+            showNotification(`Datos cargados para ${label.trim()}`, 'success');
+        }
+        
+        // Simular carga de datos en tiempo real
+        function updateRealTimeData() {
+            // Esta función se conectaría con el backend Python
+            // para obtener datos actualizados
+            console.log('Actualizando datos en tiempo real...');
+        }
+        
+        // Configurar actualización automática
+        setInterval(updateRealTimeData, 30000); // Cada 30 segundos
+        
+        // Función para exportar gráficos (se integraría con el backend Python)
+        function exportCharts() {
+            showNotification('Los gráficos se están generando con matplotlib...', 'info');
+            
+            // Aquí se haría una llamada al sistema Python para generar
+            // los gráficos estáticos con matplotlib/seaborn
+            setTimeout(() => {
+                showNotification('Gráficos generados y guardados exitosamente', 'success');
+            }, 3000);
+        }
+        
+        // Manejar redimensionamiento de ventana
+        window.addEventListener('resize', function() {
+            // Reajustar gráficos si es necesario
+            renderMetricRows();
+        });
+    </script>
+</body>
+</html>
