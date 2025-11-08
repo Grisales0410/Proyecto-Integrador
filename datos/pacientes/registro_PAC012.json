@@ -1,12 +1,10 @@
 {
   "id_paciente": "PAC012",
-  "nombres": "Angel ",
-  "apellidos": "Rojas",
-  "edad": 21,
-  "genero": "masculino",
-  "programa_academico": "",
-  "semestre": 0,
-  "telefono": "3009098989",
-  "email": "gbhc@gmail.com",
-  "fecha_registro": "2025-11-06T11:47:36.162286"
+  "nombres": "Paciente12",
+  "apellidos": "Ejemplo12",
+  "edad": 18,
+  "genero": "femenino",
+  "programa_academico": "Arquitectura",
+  "semestre": 6,
+  "fecha_registro": "2025-10-19T11:09:18.751799"
 }

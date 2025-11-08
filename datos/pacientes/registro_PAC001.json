@@ -1,12 +1,10 @@
 {
   "id_paciente": "PAC001",
-  "nombres": "",
-  "apellidos": "",
-  "edad": 20,
+  "nombres": "Paciente1",
+  "apellidos": "Ejemplo1",
+  "edad": 23,
   "genero": "masculino",
-  "programa_academico": "",
-  "semestre": 0,
-  "telefono": "3001234567",
-  "email": "tygfr@gmail.com",
-  "fecha_registro": "2025-11-05T11:54:02.629035"
+  "programa_academico": "Derecho",
+  "semestre": 4,
+  "fecha_registro": "2025-10-15T11:09:18.751799"
 }

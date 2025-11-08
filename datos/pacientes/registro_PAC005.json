@@ -1,12 +1,10 @@
 {
   "id_paciente": "PAC005",
-  "nombres": "",
-  "apellidos": "",
+  "nombres": "Paciente5",
+  "apellidos": "Ejemplo5",
   "edad": 19,
   "genero": "masculino",
-  "programa_academico": "",
-  "semestre": 0,
-  "telefono": "3004555656",
-  "email": "gytb@gmail.com",
-  "fecha_registro": "2025-11-05T14:25:26.082086"
+  "programa_academico": "Administración",
+  "semestre": 7,
+  "fecha_registro": "2025-09-16T11:09:18.751799"
 }

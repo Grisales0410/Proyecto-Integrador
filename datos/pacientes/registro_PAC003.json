@@ -1,12 +1,10 @@
 {
   "id_paciente": "PAC003",
-  "nombres": "",
-  "apellidos": "",
-  "edad": 20,
-  "genero": "masculino",
-  "programa_academico": "",
-  "semestre": 0,
-  "telefono": "3111222233",
-  "email": "nbhy@gmail.com",
-  "fecha_registro": "2025-11-05T12:41:12.241195"
+  "nombres": "Paciente3",
+  "apellidos": "Ejemplo3",
+  "edad": 19,
+  "genero": "femenino",
+  "programa_academico": "Ingeniería de Software",
+  "semestre": 1,
+  "fecha_registro": "2025-08-12T11:09:18.751799"
 }

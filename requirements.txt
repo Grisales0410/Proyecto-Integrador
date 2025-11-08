@@ -7,7 +7,7 @@ flask-migrate==4.0.5
 werkzeug==2.3.7
 
 # Base de datos
-sqlite3  # Incluido en Python
+# sqlite3  # Incluido en Python (sqlite3 forma parte de la biblioteca estándar de Python, no instalar con pip)
 psycopg2-binary==2.9.7  # Para PostgreSQL (opcional)
 
 # Análisis de datos y Machine Learning

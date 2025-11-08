@@ -1,12 +1,10 @@
 {
   "id_paciente": "PAC016",
-  "nombres": "Wilson ",
-  "apellidos": "Werner",
-  "edad": 22,
-  "genero": "masculino",
-  "programa_academico": "",
-  "semestre": 0,
-  "telefono": "3005667898",
-  "email": "hbhgn@gmail.com",
-  "fecha_registro": "2025-11-07T09:18:55.104628"
+  "nombres": "Paciente16",
+  "apellidos": "Ejemplo16",
+  "edad": 23,
+  "genero": "femenino",
+  "programa_academico": "Derecho",
+  "semestre": 9,
+  "fecha_registro": "2025-09-24T11:09:18.751799"
 }

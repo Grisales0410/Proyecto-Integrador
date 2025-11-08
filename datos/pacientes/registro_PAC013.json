@@ -1,12 +1,10 @@
 {
   "id_paciente": "PAC013",
-  "nombres": "Julieta ",
-  "apellidos": "Grisales",
-  "edad": 20,
-  "genero": "femenino",
-  "programa_academico": "",
-  "semestre": 0,
-  "telefono": "3000002222",
-  "email": "hbndh@gmail.com",
-  "fecha_registro": "2025-11-06T14:35:10.949510"
+  "nombres": "Paciente13",
+  "apellidos": "Ejemplo13",
+  "edad": 19,
+  "genero": "masculino",
+  "programa_academico": "Arquitectura",
+  "semestre": 6,
+  "fecha_registro": "2025-10-05T11:09:18.751799"
 }

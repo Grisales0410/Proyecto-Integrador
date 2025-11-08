@@ -59,8 +59,8 @@ class GeneradorDatosVisualizaciones:
             
     def generar_datos_ejemplo(self):
         """Generar datos de ejemplo para demostración"""
-        print("📊 Generando datos de ejemplo...")
-        
+        print("Generando datos de ejemplo...")
+
         # Generar datos de pacientes
         pacientes_data = []
         for i in range(1, 21):  # 20 pacientes de ejemplo
@@ -68,66 +68,66 @@ class GeneradorDatosVisualizaciones:
                 'id_paciente': f'PAC{i:03d}',
                 'nombres': f'Paciente{i}',
                 'apellidos': f'Ejemplo{i}',
-                'edad': np.random.randint(18, 25),
-                'genero': np.random.choice(['masculino', 'femenino', 'otro']),
-                'programa_academico': np.random.choice([
+                'edad': int(np.random.randint(18, 25)),
+                'genero': str(np.random.choice(['masculino', 'femenino', 'otro'])),
+                'programa_academico': str(np.random.choice([
                     'Ingeniería de Software', 'Psicología', 'Administración',
                     'Medicina', 'Derecho', 'Arquitectura'
-                ]),
-                'semestre': np.random.randint(1, 10),
-                'fecha_registro': (datetime.now() - timedelta(days=np.random.randint(1, 90))).isoformat()
+                ])),
+                'semestre': int(np.random.randint(1, 10)),
+                'fecha_registro': (datetime.now() - timedelta(days=int(np.random.randint(1, 90)))).isoformat()
             }
             pacientes_data.append(paciente)
-            
+
             # Guardar registro individual
             with open(f'datos/pacientes/registro_{paciente["id_paciente"]}.json', 'w', encoding='utf-8') as f:
                 json.dump(paciente, f, ensure_ascii=False, indent=2)
-        
+
         # Crear DataFrame de pacientes
         df_pacientes = pd.DataFrame(pacientes_data)
         df_pacientes.to_csv('datos/procesados/pacientes.csv', index=False, encoding='utf-8')
-        
+
         # Generar datos de encuestas
         encuestas_data = []
         for paciente in pacientes_data:
             # Cada paciente tiene entre 1-5 encuestas
-            num_encuestas = np.random.randint(1, 6)
-            
+            num_encuestas = int(np.random.randint(1, 6))
+
             for j in range(num_encuestas):
-                fecha_encuesta = datetime.fromisoformat(paciente['fecha_registro']) + timedelta(days=j*14)
-                
+                fecha_encuesta = datetime.fromisoformat(paciente['fecha_registro']) + timedelta(days=j * 14)
+
                 encuesta = {
                     'id_paciente': paciente['id_paciente'],
                     'fecha_encuesta': fecha_encuesta.isoformat(),
-                    'estres_nivel': np.random.randint(1, 11),
-                    'ansiedad_nivel': np.random.randint(1, 11),
-                    'depresion_nivel': np.random.randint(1, 11),
-                    'calidad_sueno': np.random.randint(1, 11),
-                    'actividad_fisica': np.random.randint(1, 11),
-                    'apoyo_social': np.random.randint(1, 11),
-                    'satisfaccion_vida': np.random.randint(1, 11),
-                    'manejo_emociones': np.random.randint(1, 11),
-                    'estres_trabajo': np.random.randint(1, 11),
-                    'relaciones_familiares': np.random.randint(1, 11),
-                    'autopercepcion_salud': np.random.randint(1, 11)
+                    'estres_nivel': int(np.random.randint(1, 11)),
+                    'ansiedad_nivel': int(np.random.randint(1, 11)),
+                    'depresion_nivel': int(np.random.randint(1, 11)),
+                    'calidad_sueno': int(np.random.randint(1, 11)),
+                    'actividad_fisica': int(np.random.randint(1, 11)),
+                    'apoyo_social': int(np.random.randint(1, 11)),
+                    'satisfaccion_vida': int(np.random.randint(1, 11)),
+                    'manejo_emociones': int(np.random.randint(1, 11)),
+                    'estres_trabajo': int(np.random.randint(1, 11)),
+                    'relaciones_familiares': int(np.random.randint(1, 11)),
+                    'autopercepcion_salud': int(np.random.randint(1, 11))
                 }
-                
+
                 # Calcular puntuación total
                 encuesta['puntuacion_total'] = self.calcular_puntuacion_bienestar(encuesta)
                 encuesta['nivel_riesgo'] = self.determinar_nivel_riesgo(encuesta['puntuacion_total'])
-                
+
                 encuestas_data.append(encuesta)
-                
+
                 # Guardar encuesta individual
                 filename = f'encuesta_{paciente["id_paciente"]}_{fecha_encuesta.strftime("%Y%m%d")}.json'
                 with open(f'datos/encuestas/{filename}', 'w', encoding='utf-8') as f:
                     json.dump(encuesta, f, ensure_ascii=False, indent=2)
-        
+
         # Crear DataFrame de encuestas
         df_encuestas = pd.DataFrame(encuestas_data)
         df_encuestas.to_csv('datos/procesados/encuestas.csv', index=False, encoding='utf-8')
-        
-        print(f"✅ Generados {len(pacientes_data)} pacientes y {len(encuestas_data)} encuestas")
+
+        print(f"Generados {len(pacientes_data)} pacientes y {len(encuestas_data)} encuestas")
         return df_pacientes, df_encuestas
     
     def calcular_puntuacion_bienestar(self, encuesta):
@@ -391,7 +391,10 @@ class GeneradorDatosVisualizaciones:
             ax.set_ylabel('Puntuación de Bienestar (0-100)', fontsize=14, fontweight='bold')
             ax.set_title(titulo, fontsize=16, fontweight='bold', pad=20)
             ax.grid(True, alpha=0.3)
-            ax.legend(fontsize=12)
+            # Llamar a legend solo si hay artistas con label
+            handles, labels = ax.get_legend_handles_labels()
+            if labels:
+                ax.legend(fontsize=12)
             
             # Formatear fechas en eje x
             plt.xticks(rotation=45)
@@ -469,48 +472,57 @@ class GeneradorDatosVisualizaciones:
     
     def ejecutar_generacion_completa(self):
         """Ejecutar generación completa de datos y visualizaciones"""
-        print("🚀 Iniciando generación completa de datos y visualizaciones")
+        print("Iniciando generación completa de datos y visualizaciones")
         print("=" * 60)
-        
+
         # Generar datos de ejemplo
         df_pacientes, df_encuestas = self.generar_datos_ejemplo()
-        
+
         # Generar visualizaciones
-        print("\n📈 Generando visualizaciones...")
-        
+        print("\nGenerando visualizaciones...")
+
         graficos_generados = []
-        
-        # 1. Gráfico radar para el primer paciente
-        radar_path = self.generar_grafico_radar_individual('PAC001', df_encuestas)
+
+        # 1. Gráfico radar para el primer paciente (si existe)
+        try:
+            if not df_pacientes.empty:
+                primer_id = df_pacientes.iloc[0]['id_paciente']
+            else:
+                primer_id = 'PAC001'
+        except Exception:
+            primer_id = 'PAC001'
+
+        radar_path = self.generar_grafico_radar_individual(primer_id, df_encuestas)
         if radar_path:
-            graficos_generados.append(('Radar Individual (PAC001)', radar_path))
-        
+            graficos_generados.append(('Radar Individual (' + primer_id + ')', radar_path))
+
         # 2. Gráfico de barras por dimensiones
         barras_path = self.generar_grafico_barras_dimensiones(df_encuestas)
         if barras_path:
             graficos_generados.append(('Barras por Dimensión', barras_path))
-        
+
         # 3. Heatmap de correlaciones
         heatmap_path = self.generar_heatmap_correlaciones(df_encuestas)
         if heatmap_path:
             graficos_generados.append(('Heatmap Correlaciones', heatmap_path))
-        
+
         # 4. Tendencias generales
         tendencias_path = self.generar_grafico_tendencias(df_encuestas)
         if tendencias_path:
             graficos_generados.append(('Tendencias Generales', tendencias_path))
 
-            # 4b. Tendencias individuales por paciente
+        # 4b. Tendencias individuales por paciente
+        if not df_pacientes.empty:
             for paciente_id in df_pacientes['id_paciente']:
                 tendencias_ind_path = self.generar_grafico_tendencias(df_encuestas, paciente_id=paciente_id)
                 if tendencias_ind_path:
                     graficos_generados.append((f'Tendencias Individuales ({paciente_id})', tendencias_ind_path))
-        
+
         # 5. Distribución de riesgo
         distribucion_path = self.generar_distribucion_riesgo(df_encuestas)
         if distribucion_path:
             graficos_generados.append(('Distribución de Riesgo', distribucion_path))
-        
+
         # Crear resumen de gráficos
         resumen = {
             'fecha_generacion': datetime.now().isoformat(),
@@ -518,19 +530,20 @@ class GeneradorDatosVisualizaciones:
             'total_encuestas': len(df_encuestas),
             'graficos_generados': [{'nombre': nombre, 'ruta': ruta} for nombre, ruta in graficos_generados]
         }
-        
+
+        Path('frontend/static/reports').mkdir(parents=True, exist_ok=True)
         with open('frontend/static/reports/resumen_graficos.json', 'w', encoding='utf-8') as f:
             json.dump(resumen, f, ensure_ascii=False, indent=2)
-        
-        print(f"\n✅ Generación completa terminada:")
-        print(f"   📊 {len(graficos_generados)} gráficos generados")
-        print(f"   👥 {len(df_pacientes)} pacientes registrados")
-        print(f"   📝 {len(df_encuestas)} encuestas procesadas")
-        
-        print(f"\n📂 Gráficos disponibles:")
+
+        print(f"\nGeneración completa terminada:")
+        print(f"   {len(graficos_generados)} gráficos generados")
+        print(f"   {len(df_pacientes)} pacientes registrados")
+        print(f"   {len(df_encuestas)} encuestas procesadas")
+
+        print(f"\nGráficos disponibles:")
         for nombre, ruta in graficos_generados:
             print(f"   • {nombre}: {ruta}")
-        
+
         return graficos_generados
 
 def main():
@@ -538,7 +551,7 @@ def main():
     generador = GeneradorDatosVisualizaciones()
     graficos = generador.ejecutar_generacion_completa()
     
-    print(f"\n🌐 Para ver los gráficos en la web:")
+    print(f"\nPara ver los gráficos en la web:")
     print(f"   1. Asegúrate de que el servidor esté ejecutándose")
     print(f"   2. Los gráficos están disponibles en frontend/static/charts/")
     print(f"   3. Los datos están guardados en datos/")

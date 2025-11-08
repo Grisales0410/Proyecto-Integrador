@@ -1,12 +1,10 @@
 {
   "id_paciente": "PAC010",
-  "nombres": "Melissa ",
-  "apellidos": "Gutierrez",
-  "edad": 21,
-  "genero": "femenino",
-  "programa_academico": "",
-  "semestre": 0,
-  "telefono": "3002123434",
-  "email": "vnbh@gmail.com",
-  "fecha_registro": "2025-11-06T11:26:13.697680"
+  "nombres": "Paciente10",
+  "apellidos": "Ejemplo10",
+  "edad": 19,
+  "genero": "otro",
+  "programa_academico": "Medicina",
+  "semestre": 2,
+  "fecha_registro": "2025-10-20T11:09:18.751799"
 }

@@ -1,27 +1,107 @@
 {
-  "fecha_generacion": "2025-10-31T08:42:35.535893",
+  "fecha_generacion": "2025-11-08T11:09:30.022652",
   "total_pacientes": 20,
-  "total_encuestas": 70,
+  "total_encuestas": 61,
   "graficos_generados": [
     {
       "nombre": "Radar Individual (PAC001)",
-      "ruta": "static/charts/radar_PAC001_20251031.png"
+      "ruta": "static/charts/radar_PAC001_20251108.png"
     },
     {
       "nombre": "Barras por Dimensión",
-      "ruta": "static/charts/barras_dimensiones_20251031.png"
+      "ruta": "static/charts/barras_dimensiones_20251108.png"
     },
     {
       "nombre": "Heatmap Correlaciones",
-      "ruta": "static/charts/heatmap_correlaciones_20251031.png"
+      "ruta": "static/charts/heatmap_correlaciones_20251108.png"
     },
     {
       "nombre": "Tendencias Generales",
-      "ruta": "static/charts/tendencias_general_20251031.png"
+      "ruta": "static/charts/tendencias_general_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC001)",
+      "ruta": "static/charts/tendencias_PAC001_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC002)",
+      "ruta": "static/charts/tendencias_PAC002_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC003)",
+      "ruta": "static/charts/tendencias_PAC003_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC004)",
+      "ruta": "static/charts/tendencias_PAC004_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC005)",
+      "ruta": "static/charts/tendencias_PAC005_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC006)",
+      "ruta": "static/charts/tendencias_PAC006_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC007)",
+      "ruta": "static/charts/tendencias_PAC007_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC008)",
+      "ruta": "static/charts/tendencias_PAC008_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC009)",
+      "ruta": "static/charts/tendencias_PAC009_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC010)",
+      "ruta": "static/charts/tendencias_PAC010_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC011)",
+      "ruta": "static/charts/tendencias_PAC011_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC012)",
+      "ruta": "static/charts/tendencias_PAC012_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC013)",
+      "ruta": "static/charts/tendencias_PAC013_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC014)",
+      "ruta": "static/charts/tendencias_PAC014_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC015)",
+      "ruta": "static/charts/tendencias_PAC015_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC016)",
+      "ruta": "static/charts/tendencias_PAC016_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC017)",
+      "ruta": "static/charts/tendencias_PAC017_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC018)",
+      "ruta": "static/charts/tendencias_PAC018_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC019)",
+      "ruta": "static/charts/tendencias_PAC019_20251108.png"
+    },
+    {
+      "nombre": "Tendencias Individuales (PAC020)",
+      "ruta": "static/charts/tendencias_PAC020_20251108.png"
     },
     {
       "nombre": "Distribución de Riesgo",
-      "ruta": "static/charts/distribucion_riesgo_20251031.png"
+      "ruta": "static/charts/distribucion_riesgo_20251108.png"
     }
   ]
 }

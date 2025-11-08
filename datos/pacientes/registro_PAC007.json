@@ -1,12 +1,10 @@
 {
   "id_paciente": "PAC007",
-  "nombres": "",
-  "apellidos": "",
-  "edad": 20,
+  "nombres": "Paciente7",
+  "apellidos": "Ejemplo7",
+  "edad": 21,
   "genero": "femenino",
-  "programa_academico": "",
-  "semestre": 0,
-  "telefono": "3002445656",
-  "email": "bgyn@gmail.com",
-  "fecha_registro": "2025-11-05T15:03:53.501911"
+  "programa_academico": "Derecho",
+  "semestre": 8,
+  "fecha_registro": "2025-09-16T11:09:18.751799"
 }

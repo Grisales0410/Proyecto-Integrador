@@ -1,12 +1,10 @@
 {
   "id_paciente": "PAC015",
-  "nombres": "Toby ",
-  "apellidos": "Tabares",
-  "edad": 19,
-  "genero": "masculino",
-  "programa_academico": "",
-  "semestre": 0,
-  "telefono": "3212121456",
-  "email": "hubny@gmail.com",
-  "fecha_registro": "2025-11-06T16:22:59.442484"
+  "nombres": "Paciente15",
+  "apellidos": "Ejemplo15",
+  "edad": 23,
+  "genero": "otro",
+  "programa_academico": "Derecho",
+  "semestre": 4,
+  "fecha_registro": "2025-08-28T11:09:18.751799"
 }

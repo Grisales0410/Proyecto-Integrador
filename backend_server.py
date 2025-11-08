@@ -57,11 +57,20 @@ def obtener_pacientes():
 
 @app.route('/api/encuestas', methods=['GET'])
 def obtener_encuestas():
-    path = 'plataforma-bienestar-mental/datos/procesados/encuestas.csv'
+    # Usar la misma base_dir que en /api/pacientes para localizar el CSV
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(base_dir, 'datos', 'procesados', 'encuestas.csv')
     if os.path.exists(path):
-        df = pd.read_csv(path)
-        return jsonify(df.to_dict(orient='records'))
+        try:
+            df = pd.read_csv(path)
+            df = df.fillna('')
+            return jsonify(df.to_dict(orient='records'))
+        except Exception as e:
+            print('⚠️ Error leyendo encuestas CSV:', e)
+            return jsonify([]), 500
     else:
+        # Si el archivo no existe devolver lista vacía para mantener compatibilidad
+        print(f'ℹ️ Archivo no encontrado: {path}')
         return jsonify([])
 
 if __name__ == '__main__':

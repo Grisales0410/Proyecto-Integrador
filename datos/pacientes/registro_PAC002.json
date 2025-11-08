@@ -1,12 +1,10 @@
 {
   "id_paciente": "PAC002",
-  "nombres": "",
-  "apellidos": "",
-  "edad": 21,
-  "genero": "masculino",
-  "programa_academico": "",
-  "semestre": 0,
-  "telefono": "3013334545",
-  "email": "gtfy@gmail.com",
-  "fecha_registro": "2025-11-05T12:04:32.713687"
+  "nombres": "Paciente2",
+  "apellidos": "Ejemplo2",
+  "edad": 23,
+  "genero": "femenino",
+  "programa_academico": "Ingeniería de Software",
+  "semestre": 9,
+  "fecha_registro": "2025-10-01T11:09:18.751799"
 }
