@@ -51,27 +51,27 @@ Sistema web interactivo **completamente funcional** para la evaluación del bien
 - ✅ **Documentación técnica** exhaustiva
 - ✅ **Sistema end-to-end** completamente funcional
 
-## ⚡ INICIO RÁPIDO (2 Opciones)
+## ⚡ Inicio rápido
 
-### Opción 1: Ejecutor Automático (RECOMENDADO) ✅
-```bash
-# Ejecutar script automatizado que hace todo:
+Instalación mínima y puesta en marcha (rápido):
+
+1. Crear e activar un entorno virtual e instalar dependencias:
+```powershell
+python -m venv env
+; .\env\Scripts\Activate.ps1
+; pip install -r requirements.txt
+```
+
+2. Ejecutar la plataforma (todo automático):
+```powershell
 python ejecutar_plataforma.py
 ```
 
-### Opción 2: Ejecución Manual
-```bash
-# 1. Generar datos de ejemplo
-python generar_datos_graficos.py
+Acceso web: http://localhost:9000
 
-# 2. Navegar a frontend  
-cd frontend
-
-# 3. Iniciar servidor web
-python -m http.server 9000
-```
-
-**🌐 Acceso Web:** http://localhost:9000
+Si prefieres hacerlo por pasos:
+- Generar datos: `python generar_datos_graficos.py`
+- Iniciar frontend: `cd frontend; python -m http.server 9000`
 
 ## 🌐 URLs FUNCIONALES VERIFICADAS ✅
 
@@ -146,22 +146,12 @@ plataforma-bienestar-mental/
 2. **Estudiar arquitectura:** Separación frontend/backend
 3. **Analizar documentación:** Carpeta `/docs` completa
 
-## 🔗 Comandos Operativos
+## 🔗 Comandos operativos (resumen)
 
-```bash
-# Ejecutor automático (RECOMENDADO)
-python ejecutar_plataforma.py
-
-# Regenerar datos y gráficos
-python generar_datos_graficos.py
-
-# Iniciar solo el servidor web
-cd frontend
-python -m http.server 9000
-
-# Procesar formularios (si es necesario)
-python procesador_formularios.py
-```
+- Ejecutar todo (automático): `python ejecutar_plataforma.py`
+- Regenerar datos: `python generar_datos_graficos.py`
+- Iniciar frontend: `cd frontend; python -m http.server 9000`
+- Procesar formularios: `python procesador_formularios.py`
 
 ## 🏆 LOGROS ACADÉMICOS VERIFICADOS
 
